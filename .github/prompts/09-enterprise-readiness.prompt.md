@@ -1,0 +1,1 @@
+Implement enterprise configuration profile, approved OIDC identity adapter, secrets-provider interface, approved model/tool registry, retention/audit configuration and corporate deployment documentation. Use mock providers until approved corporate integrations are available. No personal credentials, services or data in enterprise mode.

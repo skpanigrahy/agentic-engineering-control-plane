@@ -1,0 +1,1 @@
+Implement React Flow canvas with project, task and agent nodes and dependency edges. Persist layouts and entity references in backend. Add node inspection, filters, loading/error states and accessible table/list alternative. Ensure graph reflects actual backend entities.

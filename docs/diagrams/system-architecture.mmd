@@ -1,0 +1,41 @@
+flowchart TB
+  HUMAN["Engineer / Project Owner"]
+  UI["React + TypeScript UI"]
+  API["Spring Boot API"]
+  subgraph CORE["AECP Modular Monolith"]
+    IAM["Identity & Access"]
+    PROJECT["Projects"]
+    AGENT["Agent Registry"]
+    TASK["Tasks"]
+    WF["Workflow Engine"]
+    GATE["Execution Gateway"]
+    SESSION["Sessions & Events"]
+    APPROVAL["Approval Centre"]
+    AUDIT["Governance & Audit"]
+    ART["Artefact Management"]
+    OBS["Observability"]
+  end
+  subgraph ADAPTERS["Ports and Adapters"]
+    MOCK["Mock Adapter"]
+    REST["Generic REST Adapter"]
+    LG["LangGraph Adapter"]
+    CREW["CrewAI Adapter"]
+    MCP["MCP Tool Adapter"]
+  end
+  subgraph DATA["One selected database per deployment"]
+    PG["PostgreSQL"]
+    ORA["Oracle"]
+    STORE["Object Storage"]
+  end
+  HUMAN --> UI --> API
+  API --> CORE
+  TASK --> WF --> GATE
+  AGENT --> GATE
+  GATE --> ADAPTERS
+  GATE --> SESSION
+  GATE --> AUDIT
+  APPROVAL --> GATE
+  CORE --> PG
+  CORE --> ORA
+  ART --> STORE
+  OBS --> SESSION

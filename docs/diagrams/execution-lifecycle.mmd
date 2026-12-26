@@ -1,0 +1,26 @@
+sequenceDiagram
+  actor User
+  participant UI
+  participant API
+  participant Policy
+  participant Gateway
+  participant Adapter
+  participant DB
+  User->>UI: Assign task
+  UI->>API: Submit execution
+  API->>Policy: Authorize requester/project/agent/tool
+  Policy-->>API: Allow or deny
+  API->>Gateway: Authorized request
+  Gateway->>DB: Create session and audit event
+  Gateway->>Adapter: Execute
+  Adapter-->>Gateway: Structured events/result
+  Gateway->>DB: Persist events and outcome
+  Gateway-->>UI: SSE status updates
+  opt Approval required
+    Gateway->>API: Create approval request
+    API-->>UI: Needs Me
+    User->>UI: Approve or reject
+    UI->>API: Decision
+    API->>Policy: Authorize approver
+    API->>DB: Persist immutable decision event
+  end

@@ -1,0 +1,1 @@
+export default function App() { return <main><h1>AECP</h1><p>Agentic Engineering Control Plane</p><p>Architecture starter installed. Follow the Copilot implementation prompts to build the application.</p></main>; }

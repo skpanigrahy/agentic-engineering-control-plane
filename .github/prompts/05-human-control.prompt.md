@@ -1,0 +1,1 @@
+Implement Needs Me inbox, approval request lifecycle, authorized approve/reject/request-changes, notifications and immutable decision audit events. Ensure agents cannot approve their own privileged actions. Add negative authorization tests.

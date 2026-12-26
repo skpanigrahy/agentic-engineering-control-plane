@@ -1,0 +1,1 @@
+Implement versioned workflow definitions, sequential execution first, then controlled parallel/conditional execution and pause/resume where supported. Implement artefact metadata, storage abstraction, versioning and project-authorized retrieval. Add provenance and tests.

@@ -1,0 +1,1 @@
+Read the master spec, backlog, Copilot instructions and ADRs. Inspect the repository. Create detailed architecture, system design, database design, API, security and execution-contract documents. Establish module dependency rules and update status. Do not generate all application features yet. Identify unresolved assumptions explicitly.

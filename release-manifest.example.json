@@ -1,0 +1,11 @@
+{
+  "product": "AECP",
+  "version": "0.1.0",
+  "schemaVersion": "0",
+  "java": "21",
+  "node": "LTS",
+  "edition": "personal",
+  "environment": "local",
+  "buildCommit": "REPLACE_WITH_COMMIT",
+  "sbom": "GENERATE_DURING_RELEASE"
+}

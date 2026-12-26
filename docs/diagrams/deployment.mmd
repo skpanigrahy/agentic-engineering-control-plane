@@ -1,0 +1,12 @@
+flowchart TB
+  SRC["One versioned source repository"]
+  SRC --> P["Personal Edition"]
+  SRC --> E["Enterprise Edition"]
+  P --> L["Personal Local: Docker"]
+  P --> C["Personal Cloud"]
+  E --> X["Corporate Approved Environment"]
+  L --> LDB["Independent local DB/secrets/storage"]
+  C --> CDB["Independent cloud DB/secrets/storage"]
+  X --> XDB["Corporate DB/secrets/identity/storage"]
+  LDB -. no data sync .- CDB
+  CDB -. no data sync .- XDB

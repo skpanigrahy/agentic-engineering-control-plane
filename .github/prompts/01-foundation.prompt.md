@@ -1,0 +1,1 @@
+Implement M1 foundation only: Maven multi-module Spring Boot build, React/Vite TypeScript strict app, PostgreSQL local profile, Flyway baseline, health endpoint, structured logging, Docker Compose and responsive application shell. Use pinned compatible dependencies and wrapper/lockfiles. Run builds and tests. Update implementation status with actual evidence.

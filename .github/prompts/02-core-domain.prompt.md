@@ -1,0 +1,1 @@
+Implement identity foundation, RBAC, project CRUD/membership, agent registry/capabilities, task CRUD/assignment/dependencies. Use DTOs, validation, migrations, pagination and project-level authorization. Add backend and frontend tests. Do not use static mock data as persisted functionality.

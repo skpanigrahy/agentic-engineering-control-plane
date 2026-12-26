@@ -1,0 +1,1 @@
+Add Oracle provider profile and Oracle-specific Flyway migrations. Execute integration tests against PostgreSQL and Oracle for UUID mapping, JSON strategy, pagination, constraints, transactions and concurrency. Isolate vendor-specific code. Produce compatibility report and update ADRs.

@@ -1,0 +1,1 @@
+Implement metrics from persisted execution/session/event records: execution counts, success/failure, duration, retries, tool calls, approval wait, token usage and estimated cost. Label pricing assumptions and data gaps. Add OpenTelemetry/Prometheus integration without hardcoded dashboard values.

@@ -1,0 +1,1 @@
+Run complete backend/frontend builds, unit/integration/E2E/security tests, database provider tests and Docker validation. Review all acceptance criteria. Produce validation report and known limitations. Update version and implementation status. Do not claim production readiness without evidence.

@@ -1,0 +1,1 @@
+Define agent execution request/result/event contracts, implement mandatory Execution Gateway, policy checks, mock adapter, session persistence, event persistence, SSE, timeout, cancellation, bounded retry and idempotency. Test unauthorized execution, duplicate side effects and failure handling. No unrestricted shell or arbitrary network execution.
