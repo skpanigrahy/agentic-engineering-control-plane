@@ -16,17 +16,20 @@
 
 ## M0 evidence
 
-- Frontend: `npm run build` succeeded.
-- Frontend dependencies: npm reported 1 moderate and 1 high production vulnerability through affected React Router ranges.
-- Backend: system Maven 3.9.9 completed `mvn test` successfully for all 15 modules.
-- Backend test sources: none; the successful reactor ran zero tests.
-- Backend runtime evidence used JDK 24, not JDK 21, so Java 21 compatibility remains conditional.
-- Maven Wrapper distribution download failed in the current environment.
-- Repository ignore rules prevent build output and TypeScript incremental metadata from appearing in source status.
+- JDK 21.0.7 was used for Maven validation; Maven 3.9.9 enforcer rules passed Java and Maven requirements.
+- The Spring Boot Maven plugin is explicitly pinned to Spring Boot 3.3.5.
+- Maven Enforcer banned dependencies on `aecp-app`; the rule passed for all reactor modules.
+- Startup validation now checks edition, environment and database provider values and fails closed for enterprise infrastructure references.
+- Unit tests and an ArchUnit test were added, but they have not yet been re-run after the final edits.
+- React Router was upgraded from an affected range to exact version 7.18.8.
+- Frontend `npm run build` passed after the upgrade.
+- Fresh `npm audit --omit=dev` reported zero production vulnerabilities after the upgrade.
+- Maven Wrapper clean-cache rerun was not completed in this remediation checkpoint.
+- The five required cross-product governance documents are missing; no cross-product responsibility decisions are being invented.
 
 ## M0 review status
 
-The architecture and repository findings are complete, but M0 should remain pending human approval. The Java 21 runtime check, Maven Wrapper reproducibility, Spring plugin pinning, database/Flyway setup and React Router dependency finding are open before M1 starts.
+M0 remains pending. Before M1, the Maven Wrapper rerun, post-edit Java test run and the cross-product documentation alignment must be resolved. Database provider implementation and provider integration tests also remain outside M0.
 
 ## Not yet implemented
 

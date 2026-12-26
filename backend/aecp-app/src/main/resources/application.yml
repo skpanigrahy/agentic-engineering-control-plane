@@ -3,6 +3,16 @@ spring:
     name: aecp
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:local}
+
+aecp:
+  edition: ${AECP_EDITION:personal}
+  environment: ${AECP_ENVIRONMENT:local}
+  database: ${AECP_DATABASE:postgres}
+  enterprise:
+    identity-provider: ${AECP_ENTERPRISE_IDENTITY_PROVIDER:}
+    secret-provider: ${AECP_ENTERPRISE_SECRET_PROVIDER:}
+    storage-provider: ${AECP_ENTERPRISE_STORAGE_PROVIDER:}
+
 management:
   endpoints:
     web:

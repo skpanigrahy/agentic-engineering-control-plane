@@ -1,8 +1,98 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>com.aecp</groupId><artifactId>aecp-parent</artifactId><version>0.1.0</version><packaging>pom</packaging>
-  <properties><java.version>21</java.version><spring-boot.version>3.3.5</spring-boot.version><maven.compiler.release>21</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
-  <modules><module>aecp-app</module><module>aecp-common</module><module>aecp-project</module><module>aecp-agent</module><module>aecp-task</module><module>aecp-workflow</module><module>aecp-execution</module><module>aecp-session</module><module>aecp-governance</module><module>aecp-approval</module><module>aecp-artefact</module><module>aecp-observability</module><module>aecp-identity</module><module>aecp-database</module></modules>
-  <dependencyManagement><dependencies><dependency><groupId>org.springframework.boot</groupId><artifactId>spring-boot-dependencies</artifactId><version>${spring-boot.version}</version><type>pom</type><scope>import</scope></dependency></dependencies></dependencyManagement>
-  <build><pluginManagement><plugins><plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version><configuration><release>21</release></configuration></plugin></plugins></pluginManagement></build>
+  <groupId>com.aecp</groupId>
+  <artifactId>aecp-parent</artifactId>
+  <version>0.1.0</version>
+  <packaging>pom</packaging>
+
+  <properties>
+    <java.version>21</java.version>
+    <maven.version>3.9.9</maven.version>
+    <spring-boot.version>3.3.5</spring-boot.version>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+  </properties>
+
+  <modules>
+    <module>aecp-app</module>
+    <module>aecp-common</module>
+    <module>aecp-project</module>
+    <module>aecp-agent</module>
+    <module>aecp-task</module>
+    <module>aecp-workflow</module>
+    <module>aecp-execution</module>
+    <module>aecp-session</module>
+    <module>aecp-governance</module>
+    <module>aecp-approval</module>
+    <module>aecp-artefact</module>
+    <module>aecp-observability</module>
+    <module>aecp-identity</module>
+    <module>aecp-database</module>
+  </modules>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>${spring-boot.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.13.0</version>
+          <configuration>
+            <release>21</release>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-maven-plugin</artifactId>
+          <version>${spring-boot.version}</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <version>3.5.0</version>
+        <executions>
+          <execution>
+            <id>enforce-build-versions-and-boundaries</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <requireJavaVersion>
+                  <version>[21,22)</version>
+                  <message>AECP requires JDK 21. Verify with 'java -version'.</message>
+                </requireJavaVersion>
+                <requireMavenVersion>
+                  <version>[3.9.9,4)</version>
+                  <message>AECP requires Maven 3.9.9 or newer in the 3.x line.</message>
+                </requireMavenVersion>
+                <bannedDependencies>
+                  <excludes>
+                    <exclude>com.aecp:aecp-app</exclude>
+                  </excludes>
+                  <searchTransitive>true</searchTransitive>
+                  <message>Feature modules must not depend on aecp-app; aecp-app is the composition root.</message>
+                </bannedDependencies>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 </project>

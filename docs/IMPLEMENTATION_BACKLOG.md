@@ -79,6 +79,19 @@ This backlog translates the approved master specification into milestone-level w
 - Dependency, license and security scanning.
 - Corporate deployment manifests and software intake evidence.
 
+## Cross-Product Alignment
+
+Before any cross-product feature, integration or API work:
+
+- Consult `docs/architecture/PRODUCT_BOUNDARIES.md`.
+- Consult `docs/architecture/CROSS_PRODUCT_INTEGRATION.md`.
+- Consult `docs/architecture/CAPABILITY_OWNERSHIP_MATRIX.md`.
+- Consult `docs/architecture/SECURITY_AND_TRUST_BOUNDARIES.md`.
+- Consult `docs/architecture/ANTI_DUPLICATION_RULES.md`.
+- Identify the owning product and document integration versus duplication decisions.
+
+These documents are currently missing and require alignment before cross-product implementation decisions are made.
+
 ## Acceptance Rule
 
 A milestone is complete only when implementation, tests, authorization checks, documentation and acceptance evidence exist. Static mock screens do not constitute implemented functionality.
