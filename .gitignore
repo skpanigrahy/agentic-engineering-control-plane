@@ -5,6 +5,12 @@
 **/node_modules/
 **/dist/
 **/build/
+*.tsbuildinfo
+.vite/
+**/.vite/
+.npm/
+npm-debug.log*
+coverage/
 .idea/
 .vscode/*
 !.vscode/extensions.json
